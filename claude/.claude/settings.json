@@ -152,6 +152,11 @@
     "type": "command",
     "command": "input=$(cat); cwd=$(echo \"$input\" | jq -r '.workspace.current_dir'); branch=$(cd \"$cwd\" 2>/dev/null && git branch --show-current 2>/dev/null || echo 'no-git'); printf '\\033[36m%s\\033[0m on \\033[32m%s\\033[0m' \"$(basename \"$cwd\")\" \"$branch\""
   },
+  "footerLinksRegexes": [],
+  "subagentStatusLine": {
+    "type": "command",
+    "command": "node \"${CLAUDE_PROJECT_DIR:-.}/.claude/helpers/graft-statusline.cjs\""
+  },
   "enabledPlugins": {
     "pr-review-toolkit@claude-plugins-official": true,
     "slack@claude-plugins-official": true,
@@ -207,12 +212,5 @@
       "routine actions under this repo's working tree (/Users/josh/source/Sage/apps/app-service) are the trusted scope for local dev commands (make dev, make test, make lint, poetry)"
     ]
   },
-  "voiceEnabled": true,
-  "subagentStatusLine": {
-    "type": "command",
-    "command": "node \"${CLAUDE_PROJECT_DIR:-.}/.claude/helpers/graft-statusline.cjs\""
-  },
-  "footerLinksRegexes": [
-    "graft/[\\w./-]+\\.md"
-  ]
+  "voiceEnabled": true
 }
