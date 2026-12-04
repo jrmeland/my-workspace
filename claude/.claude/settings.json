@@ -20,7 +20,6 @@
     ],
     "defaultMode": "auto"
   },
-  "model": "claude-fable-5-2[1m]",
   "hooks": {
     "UserPromptSubmit": [
       {
